@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--/**
+    * Best Seller Module
+    *
+    * @category    QaisarSatti
+    * @package     QaisarSatti_BestSeller
+    * @author      Muhammad Qaisar Satti
+    * @Email       qaisarssatti@gmail.com
+    *
+    */  -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <qaisarsatti_bestseller>
+        	<general>
+        		<enabled>1</enabled>
+        		<product_tile>Best Seller</product_tile>
+                <home_enabled>1</home_enabled>
+                <home_title>Best Seller</home_title>
+                <home_product_show>5</home_product_show>
+
+        	</general>
+        </qaisarsatti_bestseller>
+    </default>
+</config>

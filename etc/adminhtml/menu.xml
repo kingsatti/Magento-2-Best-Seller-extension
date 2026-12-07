@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--/**
+    * Best Seller Module
+    *
+    * @category    QaisarSatti
+    * @package     QaisarSatti_BestSeller
+    * @author      Muhammad Qaisar Satti
+    * @Email       qaisarssatti@gmail.com
+    *
+    */  -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+    	<update id="QaisarSatti_Extensions::qaisarsattiextensions" title="Qaisar Satti Extensions" module="Magento_Backend" sortOrder="77" resource="QaisarSatti_Extensions::qaisarsattiextensions"/>
+        <add id="QaisarSatti_BestSeller::bestsellerparent" title="Best Seller" module="QaisarSatti_BestSeller" sortOrder="72"  parent="QaisarSatti_Extensions::qaisarsattiextensions" resource="QaisarSatti_BestSeller::bestsellerparent" />
+        <add id="QaisarSatti_BestSeller::bestsellerchild" title="Configuration" module="QaisarSatti_BestSeller" sortOrder="0" parent="QaisarSatti_BestSeller::bestsellerparent" action="adminhtml/system_config/edit/section/qaisarsatti_bestseller" resource="QaisarSatti_BestSeller::bestsellerchild"/>
+    </menu>
+</config>

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!--/**
+    * Best Seller Module
+    *
+    * @category    QaisarSatti
+    * @package     QaisarSatti_BestSeller
+    * @author      Muhammad Qaisar Satti
+    * @Email       qaisarssatti@gmail.com
+    *
+    */  -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+     <system>
+            <tab id="qisarsatti_extensions" translate="label" sortOrder="200">
+                <label><![CDATA[<img src="https://blog.qaisarsatti.com/wp-content/uploads/sites/3/2017/09/Qaisar_logo.jpg" alt="Qaisar Satti" height="35" style="vertical-align:middle;"/>]]></label>
+            </tab> 
+        <section id="qaisarsatti_bestseller" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Best Seller</label>
+            <tab>qisarsatti_extensions</tab>
+            <resource>QaisarSatti_BestSeller::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabeld </label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="product_tile" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Home Title</label>
+                </field>
+
+                <field id="home_enabled" translate="label" type="select" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show On Homepage </label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="home_title" translate="label" type="text" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Title</label>
+                </field>
+                <field id="home_product_show" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Number of Product Shown</label>
+                </field>
+
+            </group>
+        </section>
+    </system>
+</config>
