@@ -21,6 +21,9 @@ Best sellers come from Magento's bestseller report, which Magento's cron refresh
 
 ## Changelog
 
+**1.0.2**
+- Settings tab is now named "Qaisar Satti Extensions" (current Magento showed raw HTML).
+
 **1.0.1**
 - Products are now ranked by units sold, best seller first.
 - Product names link to the product page.

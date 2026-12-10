@@ -11,7 +11,7 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
      <system>
             <tab id="qisarsatti_extensions" translate="label" sortOrder="200">
-                <label><![CDATA[<img src="https://blog.qaisarsatti.com/wp-content/uploads/sites/3/2017/09/Qaisar_logo.jpg" alt="Qaisar Satti" height="35" style="vertical-align:middle;"/>]]></label>
+                <label>Qaisar Satti Extensions</label>
             </tab> 
         <section id="qaisarsatti_bestseller" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
             <label>Best Seller</label>
