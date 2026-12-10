@@ -13,12 +13,18 @@ namespace QaisarSatti\BestSeller\Block;
 
 class BestSeller extends \Magento\Framework\View\Element\Template
 {
-	  protected $_coreRegistry = null;
+    protected $_coreRegistry = null;
     protected $_collectionFactory;
     protected $_productsFactory;
+    protected $helper;
+    protected $_reviewFactory;
+    protected $_imageBuilder;
+    protected $productStatus;
+    protected $productVisibility;
+    private $bestSellers;
 
    public function __construct(
-       \Magento\Backend\Block\Template\Context $context,
+       \Magento\Framework\View\Element\Template\Context $context,
        \Magento\Framework\Registry $registry,
        \QaisarSatti\BestSeller\Helper\Data $helper,
        \Magento\Sales\Model\ResourceModel\Report\Bestsellers\CollectionFactory $collectionFactory,
@@ -59,31 +65,41 @@ class BestSeller extends \Magento\Framework\View\Element\Template
    public function getPagerHtml(){
         return $this->getChildHtml('pager');
     }
-    public  function  getLimits()
+    public function getLimits()
     {
-        return $limit = ($this->getRequest()->getParam('limit'))? $this->getRequest()->getParam('limit') : 5;
+        $limit = (int) $this->getRequest()->getParam('limit');
+        return in_array($limit, [5, 10, 15, 20], true) ? $limit : 5;
     }
-    public function getBestSellerData(){
 
-      $page=($this->getRequest()->getParam('p'))? $this->getRequest()->getParam('p') : 1;
-
-      $pageSize=($this->getRequest()->getParam('limit'))? $this->getRequest()->getParam('limit') : 5;
-       $collection = $this->_collectionFactory->create()
-                    ->setModel('Magento\Catalog\Model\Product')
-
-
-                   ;
-
-      $bestSeller = $collection->getColumnValues('product_id');
-        if (empty($bestSeller)) {
-            return $bestSeller;
+    public function getBestSellerData()
+    {
+        if ($this->bestSellers === null) {
+            $page = max(1, (int) $this->getRequest()->getParam('p'));
+            $this->bestSellers = $this->buildBestSellerCollection($this->getLimits(), $page);
         }
-      $newCollection = $this->_productsFactory->create()->addAttributeToSelect('*')->addFieldToFilter('entity_id',array('in',$bestSeller));
-          $newCollection->addAttributeToFilter('status', ['in' => $this->productStatus->getVisibleStatusIds()]);
-                $newCollection->setVisibility($this->productVisibility->getVisibleInSiteIds())->setPageSize($pageSize)->setCurPage($page);
+        return $this->bestSellers;
+    }
 
-       return $newCollection;
-   }
+    /**
+     * Visible, enabled best sellers of this store, most units sold first.
+     */
+    protected function buildBestSellerCollection($pageSize, $page)
+    {
+        $storeId = $this->_storeManager->getStore()->getId();
+        $ids = $this->helper->getBestSellerIds($storeId);
+        if (empty($ids)) {
+            return [];
+        }
+        $collection = $this->_productsFactory->create()
+            ->addAttributeToSelect('*')
+            ->addAttributeToFilter('entity_id', ['in' => $ids])
+            ->addAttributeToFilter('status', ['in' => $this->productStatus->getVisibleStatusIds()])
+            ->addStoreFilter($storeId)
+            ->setVisibility($this->productVisibility->getVisibleInSiteIds());
+        // Keep the report's ranking; $ids are integers.
+        $collection->getSelect()->order(new \Magento\Framework\DB\Sql\Expression('FIELD(e.entity_id, ' . implode(',', $ids) . ')'));
+        return $collection->setPageSize($pageSize)->setCurPage($page);
+    }
     public function getRatingSummary($product)
     {
         $this->_reviewFactory->create()->getEntitySummary(

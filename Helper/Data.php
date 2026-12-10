@@ -19,10 +19,30 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     const BESTSELLER_HOME_SHOW      = 'qaisarsatti_bestseller/general/home_product_show';
 
 
+    private $resource;
+
     public function __construct(
-        \Magento\Framework\App\Helper\Context $context
+        \Magento\Framework\App\Helper\Context $context,
+        \Magento\Framework\App\ResourceConnection $resource
     ) {
+        $this->resource = $resource;
         parent::__construct($context);
+    }
+
+    /**
+     * Product IDs of the store's best sellers, most units sold first.
+     * Reads Magento's bestseller report, which cron refreshes nightly
+     * (or Reports > Refresh Statistics).
+     */
+    public function getBestSellerIds($storeId)
+    {
+        $connection = $this->resource->getConnection();
+        $select = $connection->select()
+            ->from($this->resource->getTableName('sales_bestsellers_aggregated_yearly'), ['product_id', 'qty' => 'SUM(qty_ordered)'])
+            ->where('store_id = ?', (int) $storeId)
+            ->group('product_id')
+            ->order('qty DESC');
+        return array_map('intval', $connection->fetchCol($select));
     }
     public function getEnabled()
     {
@@ -41,7 +61,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     public function getHomeEnabled()
     {
         return $this->scopeConfig->getValue(
-            self::BESTSELLER_HOME_TITLE,
+            self::BESTSELLER_HOME_ENABLED,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE
         );
     }

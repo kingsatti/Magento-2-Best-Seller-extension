@@ -15,7 +15,11 @@ class Index extends \Magento\Framework\App\Action\Action
 {
 
 	public function execute()
-	{      
+	{
+		if (!$this->_objectManager->get(\QaisarSatti\BestSeller\Helper\Data::class)->getEnabled()) {
+			$this->_forward('noroute');
+			return;
+		}
 		$this->_view->loadLayout();
 		$this->_view->renderLayout();
 	}

@@ -45,7 +45,7 @@ if ($exist = ($block->getBestSellerData() && $block->getBestSellerData()->getSiz
                             <div class="product-item-details">
                                 <strong class="product-item-name">
                                     <a title="<?= $block->escapeHtml($_item->getName()) ?>"
-                                       href="<?= $block->escapeUrl($block->getProductUrl($_item)) ?>"
+                                       href="<?= $block->escapeUrl($listBlock->getProductUrl($_item)) ?>"
                                        class="product-item-link">
                                         <?= $block->escapeHtml($_item->getName()) ?>
                                     </a>
